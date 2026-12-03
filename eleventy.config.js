@@ -41,7 +41,10 @@ export default function (eleventyConfig) {
 
   const newestFirst = (a, b) => b.date - a.date || a.inputPath.localeCompare(b.inputPath);
   eleventyConfig.addCollection('notes', (api) => api.getFilteredByGlob('notes/**/*.md').sort(newestFirst));
-  eleventyConfig.addCollection('photos', (api) => api.getFilteredByGlob('photos/**/*.md').sort(newestFirst));
+  // photographs are named like frames on a roll (ocn.007); on the same date, the higher frame comes first.
+  const frame = (item) => Number(item.inputPath.match(/\.(\d+)\.md$/)?.[1] ?? -1);
+  const newestFrameFirst = (a, b) => b.date - a.date || frame(b) - frame(a) || a.inputPath.localeCompare(b.inputPath);
+  eleventyConfig.addCollection('photos', (api) => api.getFilteredByGlob('photos/**/*.md').sort(newestFrameFirst));
 
   const markdown = markdownIt({ html: true, breaks: true, linkify: true }).use(markdownItAnchor, {
     permalink: markdownItAnchor.permalink.ariaHidden({ placement: 'after', class: 'direct-link', symbol: '#' }),
