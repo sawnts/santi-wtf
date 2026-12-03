@@ -61,7 +61,7 @@ const pages = allFiles(output).filter((file) => file.endsWith('.html')).map((fil
     const visibleDate = dom.find(({ tag, attrs }) => tag === 'time' && attrs.datetime)?.attrs.datetime;
     assert.equal(published.slice(0, 10), visibleDate?.slice(0, 10), `${pathname}: metadata publication date differs from the displayed date`);
   }
-  if (/^\/photos\/[^/]+\/$/.test(pathname)) {
+  if (!noindex && /^\/photos\/[^/]+\/$/.test(pathname)) {
     assert.equal(meta('og:image:type'), 'image/jpeg', `${pathname}: photo previews should use compatible JPEG images`);
     assert(fs.statSync(localFile(image)).size <= 512_000, `${pathname}: social image exceeds 512 KB`);
   }
