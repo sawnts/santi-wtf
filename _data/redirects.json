@@ -7,5 +7,12 @@
   { "from": "/newsletter/on-silence-and-speaking-out/", "to": "/notes/", "title": "on silence and speaking out" },
   { "from": "/newsletter/the-sloppification-of-the-internet/", "to": "/notes/", "title": "the sloppification of the internet" },
   { "from": "/subscribed/", "to": "/", "title": "almost in" },
-  { "from": "/confirmed/", "to": "/", "title": "you’re in" }
+  { "from": "/confirmed/", "to": "/", "title": "you’re in" },
+  { "from": "/photos/vancouver-market/", "to": "/photos/yvr.006/", "title": "vancouver-market.jpg" },
+  { "from": "/photos/seattle-terminal/", "to": "/photos/sea.005/", "title": "seattle-terminal.jpg" },
+  { "from": "/photos/fabel-friet/", "to": "/photos/ams.004/", "title": "fabel-friet.jpg" },
+  { "from": "/photos/mona-lisa/", "to": "/photos/par.003/", "title": "mona-lisa.jpg" },
+  { "from": "/photos/chess-in-lucca/", "to": "/photos/psa.001/", "title": "chess-in-lucca.jpg" },
+  { "from": "/photos/paris-2025/", "to": "/photos/par.002/", "title": "paris-2025.jpg" },
+  { "from": "/photos/kai-chicha-and-lumpia/", "to": "/photos/", "title": "photographs" }
 ]
