@@ -64,7 +64,7 @@ export async function renderImage(src, alt, mode = 'full') {
     ? '(max-width: 732px) calc(100vw - 60px), (max-width: 1152px) calc((100vw - 108px) / 2), 522px'
     : thumbnail ? `${Math.ceil(89 * ratio)}px`
       : '(max-width: 768px) calc(100vw - 60px), 708px';
-  return `<img src="${image.url}" srcset="${variants.map((variant) => `${variant.url} ${variant.width}w`).join(', ')}" sizes="${sizes}" width="${image.width}" height="${image.height}" alt="${escapeHtml(alt)}" loading="${thumbnail || wall ? 'lazy' : 'eager'}" decoding="async">`;
+  return `<img src="${image.url}" srcset="${variants.map((variant) => `${variant.url} ${variant.width}w`).join(', ')}" sizes="${sizes}" width="${full.width}" height="${full.height}" alt="${escapeHtml(alt)}" loading="${thumbnail || wall ? 'lazy' : 'eager'}" decoding="async">`;
 }
 
 export async function photograph(inputPath, mode) {
