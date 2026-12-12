@@ -62,7 +62,7 @@ export async function renderImage(src, alt, mode = 'full') {
     : thumbnail ? variants.find((variant) => variant.width >= 76 * ratio) || full : full;
   const sizes = wall
     ? '(max-width: 732px) calc(100vw - 60px), (max-width: 1152px) calc((100vw - 108px) / 2), 522px'
-    : thumbnail ? `(max-width: 532px) ${Math.ceil(68 * ratio)}px, ${Math.ceil(76 * ratio)}px`
+    : thumbnail ? `${Math.ceil(89 * ratio)}px`
       : '(max-width: 768px) calc(100vw - 60px), 708px';
   return `<img src="${image.url}" srcset="${variants.map((variant) => `${variant.url} ${variant.width}w`).join(', ')}" sizes="${sizes}" width="${image.width}" height="${image.height}" alt="${escapeHtml(alt)}" loading="${thumbnail || wall ? 'lazy' : 'eager'}" decoding="async">`;
 }
